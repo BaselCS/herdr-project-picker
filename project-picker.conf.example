@@ -1,0 +1,45 @@
+# Configuration for herdr-project-picker
+# Copy this file to: ~/.config/herdr/project-picker.conf
+
+# Root directories to search for Git repositories and recent zoxide entries
+SEARCH_DIRS=(
+  "$HOME/Work"
+  "$HOME/Projects"
+  "$HOME/.config"
+)
+
+# Parent directories whose immediate subdirectories are treated as projects
+# even if they do not have a .git directory
+DIRECT_PROJECT_DIRS=(
+  # "$HOME/Work/python"
+  # "$HOME/Work/web"
+)
+
+# Specific directories to always include at the end of the list
+PINNED_PROJECTS=(
+  "$HOME/.config/herdr"
+  "$HOME/.config/nvim"
+)
+
+# Maximum directory depth when scanning SEARCH_DIRS for .git folders
+MAX_DEPTH=4
+
+# Regex of path segments to exclude from results
+EXCLUDE_REGEX='(/node_modules/|/\.venv/|/target/|/__pycache__/|/\.git/)'
+
+# Prioritize recent/frequent directories from zoxide (true/false)
+USE_ZOXIDE=true
+
+# Include directories of currently open Herdr panes at the top (true/false)
+INCLUDE_ACTIVE_PANES=true
+
+# Preview window settings (true/false)
+SHOW_PREVIEW=true
+PREVIEW_POSITION="right:55%:wrap:border-rounded"
+
+# Output actions (true/false)
+COPY_TO_CLIPBOARD=true
+PASTE_TO_PANE=true
+
+# Prompt label shown in fzf
+FZF_PROMPT="  Projects > "
