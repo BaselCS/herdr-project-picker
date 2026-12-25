@@ -12,20 +12,9 @@
 
 <br/>
 
-### لقطات الشاشة / Screenshots
+### عرض توضيحي / Demo
 
-<table>
- <tr>
- <td align="center"><b>البحث في المشاريع<br/>Projects Mode</b></td>
- <td align="center"><b>البحث في الملفات (Tab)<br/>Files Mode (Tab)</b></td>
- <td align="center"><b>واجهة الإعدادات (Ctrl+S)<br/>Settings UI (Ctrl+S)</b></td>
- </tr>
- <tr>
- <td align="center"><a href="assets/projects.jpg"><img src="assets/projects.jpg" width="260" alt="Projects Mode"/></a></td>
- <td align="center"><a href="assets/files.jpg"><img src="assets/files.jpg" width="260" alt="Files Mode"/></a></td>
- <td align="center"><a href="assets/settings.jpg"><img src="assets/settings.jpg" width="260" alt="Settings UI"/></a></td>
- </tr>
-</table>
+<a href="assets/demo.gif"><img src="assets/demo.gif" width="850" alt="Herdr Project Picker Demo"/></a>
 
 </div>
 

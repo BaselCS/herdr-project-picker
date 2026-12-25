@@ -335,7 +335,13 @@ run_settings() {
         ;;
       edit)
         save_config
-        "${EDITOR:-nvim}" "$CONFIG_FILE"
+        if command -v omarchy-launch-editor >/dev/null 2>&1; then
+          omarchy-launch-editor "$CONFIG_FILE" >/dev/null 2>&1 &
+        elif [[ -n "${HERDR_WORKSPACE_ID:-}" ]] && command -v herdr >/dev/null 2>&1; then
+          herdr pane split -- "${EDITOR:-vim}" "$CONFIG_FILE" >/dev/null 2>&1 || true
+        else
+          "${EDITOR:-vim}" "$CONFIG_FILE"
+        fi
         load_config
         ;;
       back|"")
