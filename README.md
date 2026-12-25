@@ -12,7 +12,20 @@
 
 <br/>
 
-<a href="assets/screenshot.jpg"><img src="assets/screenshot.jpg" width="820" alt="Herdr Project Picker Popup"/></a>
+### لقطات الشاشة / Screenshots
+
+<table>
+ <tr>
+ <td align="center"><b>البحث في المشاريع<br/>Projects Mode</b></td>
+ <td align="center"><b>البحث في الملفات (Tab)<br/>Files Mode (Tab)</b></td>
+ <td align="center"><b>واجهة الإعدادات (Ctrl+S)<br/>Settings UI (Ctrl+S)</b></td>
+ </tr>
+ <tr>
+ <td align="center"><a href="assets/projects.jpg"><img src="assets/projects.jpg" width="260" alt="Projects Mode"/></a></td>
+ <td align="center"><a href="assets/files.jpg"><img src="assets/files.jpg" width="260" alt="Files Mode"/></a></td>
+ <td align="center"><a href="assets/settings.jpg"><img src="assets/settings.jpg" width="260" alt="Settings UI"/></a></td>
+ </tr>
+</table>
 
 </div>
 
@@ -20,40 +33,40 @@
 
 ## Arabic / العربية
 
-### إضافة باحث مشاريع هيردر — Herdr Project Picker
-إضافة خفيفة وسريعة لمدير الألواح الطرفية [Herdr](https://herdr.dev) مبنية باستخدام `Bash` و`fzf`؛ تتيح لك فتح نافذة منبثقة (`popup`) من أي لوح أو محادثة وكيل ذكاء اصطناعي (مثل `agy` أو `claude` أو الطرفية) عبر اختصار لوحة المفاتيح (`prefix + space`)، للبحث السريع في جميع مشاريعك، ومعاينة تفاصيلها، ثم نسخ مسار المشروع المختار إلى الحافظة ولصقه فوراً في موضع المؤشر.
+### باحث المشاريع في هيردر — Herdr Project Picker
+إضافةٌ خفيفة لمدير الطرفيات [Herdr](https://herdr.dev/) استُلهمت من [telescope](https://github.com/nvim-telescope/telescope.nvim) وكُتِبت بـ `Bash` و`fzf`. تستدعيها من أي لوح أو محادثةٍ مع أي وكيل سطري بالاختصار (`prefix + space`)، فتفتح لك نافذةً للبحث السريع في المشاريع والملفات ومعاينة تفاصيلها، ثم تنسخ مسار ما اخترتَ إلى الحافظة وتلصقه في موضع المؤشر.
 
-### ملاحظة حول التصميم
-تم تصميم الإضافة لتكون عملية، فورية، وقابلة للتخصيص بالكامل:
-* **التركيز على المشاريع لا الملفات:** تجمع الإضافة مجلدات المشاريع ومستودعات Git بدلاً من إغراقك بآلاف الملفات الفردية.
-* **ترتيب ذكي حسب الأولوية:** تعرض أولاً مسارات الألواح المفتوحة حالياً في `Herdr`، تليها المشاريع الأكثر استخداماً عبر `zoxide`، ثم مستودعات `git` والمجلدات المثبتة.
-* **إدراج مباشر في موضع المؤشر:** باستخدام `herdr pane send-text`، يُلصق المسار حرفياً في اللوح النشط دون تنفيذ أمر تلقائي، مع نسخه أيضاً إلى حافظة النظام.
-* **إعدادات مرنة في ملف مستقل:** يمكنك تحديد مجلدات بداية البحث، عمق البحث، الاستثناءات، وشكل المعاينة بسهولة عبر ملف `project-picker.conf`.
+### نهج التصميم
+صُمّمت هذه الإضافة لتجمع بين العملية، وسرعة الاستجابة، وسعة التخصِيص:
+- **ترتيبٌ للأولويات:** تعرض أولًا مسارات الألواح المفتوحة في `Herdr`، ثم أكثر المشاريع استعمالًا مما يرصده `zoxide`، فمستودعات `git` والمجلدات المثبّتة.
+- **إدراجٌ مباشر عند المؤشر:** تلصق المسار في موضع المؤشر بالأمر `herdr pane send-text` وتحفظه في الحافظة، ويمكنك من الإعدادات تفعيل الانتقال التلقائي إلى المجلدات أو فتح الملفات بأداة `open` أو `xdg-open`.
+- **إعداداتٌ مرنة في ملف مستقل:** تتيح لك ضبط مجلدات البحث، وعمقه، والمجلدات المستثناة، وهيئة المعاينة بيسرٍ من ملف `project-picker.conf`.
 
-### المميزات الأساسية
-* **نافذة بحث شبيهة بـ Telescope:** واجهة `fzf` عكسية (`reverse`) مع نافذة معاينة جانبية تعرض الفرع الحالي وآخر 5 تعديلات في Git، وشجرة الملفات، ومقتطفاً من `README.md` أو `AGENTS.md`.
-* **نسخ ولصق مزدوج:** ينسخ مسار المشروع إلى الحافظة (`wl-copy` / `xclip` / `xsel` / `pbcopy`) ويدرجه مباشرة في اللوح النشط (مثل محادثة الوكيل).
-* **أولوية المشاريع الحديثة:** تكامل تلقائي مع [zoxide](https://github.com/ajeetdsouza/zoxide) لإظهار المشاريع التي عملت عليها مؤخراً في أعلى القائمة.
-* **دعم المشاريع بدون Git:** إمكانية تحديد مجلدات أب (`DIRECT_PROJECT_DIRS`) ومشاريع مثبتة (`PINNED_PROJECTS`) لتظهر دائماً حتى لو لم تكن مستودعات Git.
-* **إعدادات قابلة للتخصيص:** تحكم كامل بمواضع بداية البحث، عمق الفحص، المجلدات المستثناة، وإظهار أو إخفاء المعاينة.
+### أبرز المزايا
+- **نافذة بحث على غرار Telescope:** واجهة `fzf` بالتخطيط المعكوس (`reverse`)، تجاورها نافذة معاينةٍ تعرض الفرع الحالي، وآخر 5 تعديلات في Git، وشجرة الملفات، ومقتطفًا من `README.md` أو `AGENTS.md`.
+- **نسخٌ ولصقٌ في آنٍ واحد:** تنسخ مسار المشروع إلى الحافظة (`wl-copy` أو `xclip` أو `xsel` أو `pbcopy`) وتدرجه مباشرةً في اللوح النشط، كمحادثة الوكيل.
+- **تقديم المشاريع الحديثة:** تتكامل تلقائيًا مع [zoxide](https://github.com/ajeetdsouza/zoxide) لتضع في صدارة القائمة المشاريع التي عملتَ عليها حديثًا.
+- **مشاريع بلا Git:** تتيح لك تعيين مجلداتٍ رئيسة (`DIRECT_PROJECT_DIRS`) ومشاريع مثبّتة (`PINNED_PROJECTS`) لتظهر في القائمة وإن لم تكن مستودعات Git.
+- **تخصيصٌ شامل:** تحكّمٌ كامل في مواضع البحث، وعمق الفحص، والمجلدات المستثناة، وإظهار المعاينة أو إخفائها.
 
 ### المتطلبات
-* **أساسية:** `herdr`، `fzf`، `jq`، `git`
-* **اختيارية (لتحسين التجربة):** `fd` (بحث أسرع)، `zoxide` (ترتيب المشاريع الحديثة)، `eza` و`bat` (معاينة ملونة)، وأداة حافظة (`wl-copy` على Wayland أو `xclip`/`xsel` على X11 أو `pbcopy` على macOS).
+- **أساسية:** `herdr`، و`fzf`، و`jq`، و`git`.
+- **اختيارية (لتجربة أفضل):** `fd` لتسريع البحث، و`zoxide` لترتيب المشاريع الحديثة، و`eza` و`bat` لتلوين المعاينة، وأداةٌ للحافظة (`wl-copy` على Wayland، أو `xclip`/`xsel` على X11، أو `pbcopy` على macOS).
 
-### التثبيت والدمج السريع
-1. استنساخ المشروع وتشغيل سكربت التثبيت:
+### التثبيت والتهيئة السريعة
+1. استنسخ المستودع وشغّل ملف التثبيت:
 ```bash
 git clone https://github.com/BaselCS/herdr-project-picker.git
 cd herdr-project-picker
 ./install.sh
 ```
-*(يمكنك تمرير `--link` بدلاً من النسخ العادي لربط السكربت عبر symlink إذا كنت تطور عليه.)*
+*(يمكنك تمرير `--link` لإنشاء رابط رمزي `symlink` بدل نسخ الملف، إن كنت تعمل على تطويره.)*
 
-2. سيقوم `install.sh` تلقائياً بـ:
-   * تثبيت الأمر في `~/.local/bin/herdr-project-picker`
-   * إنشاء ملف الإعدادات `~/.config/herdr/project-picker.conf`
-   * إضافة الاختصار التالي إلى `~/.config/herdr/config.toml` وإعادة تحميل إعدادات `herdr`:
+2. يتولّى `install.sh` تلقائيًا:
+- تثبيت الأمر في `~/.local/bin/herdr-project-picker`.
+- إنشاء ملف الإعدادات `~/.config/herdr/project-picker.conf`.
+- إضافة الاختصار الآتي إلى `~/.config/herdr/config.toml` وإعادة تحميل إعدادات `herdr`:
+
 ```toml
 [[keys.command]]
 key = "prefix+space"
@@ -64,22 +77,23 @@ height = "80%"
 ```
 
 ### الإعدادات والتخصيص (`~/.config/herdr/project-picker.conf`)
-عدّل الملف `~/.config/herdr/project-picker.conf` لتحديد أماكن مشاريعك:
+عدّل الملف `~/.config/herdr/project-picker.conf` لتعيين مواضع مشاريعك:
+
 ```bash
-# مجلدات بداية البحث عن مستودعات Git ونتائج zoxide
+# المجلدات التي يبدأ منها البحث عن مستودعات Git ونتائج zoxide
 SEARCH_DIRS=(
   "$HOME/Work"
   "$HOME/Projects"
   "$HOME/.config"
 )
 
-# مجلدات تُعامل مجلداتها الفرعية المباشرة كمشاريع حتى بدون .git
+# مجلداتٌ تُعَدّ مجلداتها الفرعية المباشرة مشاريعَ وإن خلت من .git
 DIRECT_PROJECT_DIRS=(
   "$HOME/Work/web"
   "$HOME/Work/python"
 )
 
-# مسارات ثابتة تظهر دائماً في القائمة
+# مسارات ثابتة تظهر دائمًا في القائمة
 PINNED_PROJECTS=(
   "$HOME/.config/herdr"
   "$HOME/.config/nvim"
@@ -90,61 +104,62 @@ USE_ZOXIDE=true
 SHOW_PREVIEW=true
 COPY_TO_CLIPBOARD=true
 PASTE_TO_PANE=true
+DIRECT_JUMP=false
 ```
 
-### طريقة الاستخدام
-* اضغط `prefix + space` داخل `Herdr` لفتح نافذة البحث.
-* اكتب جزءاً من اسم المشروع أو مساره للبحث الضبابي.
-* اضغط `Tab` للتبديل الفوري بين البحث في **المشاريع والمجلدات (`Projects`)** والبحث في **الملفات (`Files`)**.
-* اضغط `Ctrl+S` لفتح **واجهة الإعدادات البسيطة** (لإضافة/حذف مجلدات بداية البحث، تغيير العمق، وتفعيل/تعطيل المعاينة أو الحافظة).
-* تنقّل بالأسهم أو `Ctrl+J` / `Ctrl+K`، ومرّر المعاينة بـ `Ctrl+D` / `Ctrl+U`.
-* اضغط `Enter` لنسخ المسار إلى الحافظة ولصقه مباشرة في موضع المؤشر، أو `Esc` للإلغاء.
-* يمكنك أيضاً تشغيله من الطرفية مع `--settings` لفتح الإعدادات أو `--print-only` لطباعة المسار المختار فقط.
+### طريقة الاستعمال
+- اضغط `prefix + space` داخل `Herdr` لفتح نافذة البحث.
+- اكتب جزءًا من اسم المشروع أو مساره للبحث التقريبي.
+- اضغط `Tab` للتنقل الفوري بين البحث في **المشاريع والمجلدات (`Projects`)** والبحث في **الملفات (`Files`)**.
+- اضغط `Ctrl+S` لفتح **واجهة الإعدادات السريعة**؛ لإضافة مجلدات البحث أو حذفها، وتغيير عمقه، وتفعيل المعاينة أو الحافظة أو الانتقال المباشر أو تعطيلها.
+- تنقّل بالأسهم أو بـ `Ctrl+J` و`Ctrl+K`، ومرّر المعاينة بـ `Ctrl+D` و`Ctrl+U`.
+- اضغط `Enter` لنسخ المسار إلى الحافظة ولصقه مباشرةً في موضع المؤشر، أو `Esc` للإلغاء.
+- ويمكنك تشغيله من الطرفية بالخيار `--settings` لفتح الإعدادات، أو `--print-only` لطباعة المسار المختار فحسب.
 
 ### المساهمة
-المساهمات والاقتراحات مرحب بها دائماً. يمكنك فتح [Issue](https://github.com/BaselCS/herdr-project-picker/issues) أو إرسال [Pull Request](https://github.com/BaselCS/herdr-project-picker/pulls).
+نرحّب بالمساهمات والمقترحات في كل وقت؛ يمكنك فتح [Issue](https://github.com/BaselCS/herdr-project-picker/issues) أو تقديم [Pull Request](https://github.com/BaselCS/herdr-project-picker/pulls).
 
 ### الترخيص
-هذا المشروع مرخص تحت رخصة [MIT License](LICENSE).
+يخضع هذا المشروع لرخصة [MIT License](LICENSE).
 
 ---
 
 ## English
 
 ### Herdr Project Picker
-A fast, lightweight plugin for the [Herdr](https://herdr.dev) terminal workspace manager built with `Bash` and `fzf`. Press `prefix + space` from any pane or AI agent session (such as `agy`, `claude`, or shell) to open a centered `popup`, fuzzy-search across your projects with live previews, and immediately copy the selected path to the clipboard while inserting it at your cursor position.
+A lightweight plugin for the [Herdr](https://herdr.dev/) terminal workspace manager, inspired by [telescope](https://github.com/nvim-telescope/telescope.nvim) and written in `Bash` and `fzf`. Invoke it from any pane or CLI agent session with `prefix + space` to open a fast popup for searching projects and files, previewing their details, copying the selected path to the clipboard, and inserting it right at your cursor.
 
-### Design Notes
-Engineered to be practical, instant, and fully configurable:
-- **Project-first, not file-first:** Focuses on project roots and Git repositories instead of cluttering results with thousands of individual files.
-- **Smart priority ordering:** Lists currently open `Herdr` pane directories first, followed by recent/frequent projects from `zoxide`, Git repositories, and pinned folders.
-- **Cursor-aware insertion:** Uses `herdr pane send-text` to paste the literal path into the active pane without pressing Enter, while also copying it to the system clipboard.
-- **Clean external configuration:** Customize search roots, scan depth, exclusions, and preview behavior via `project-picker.conf`.
+### Design Approach
+Built to combine practicality, instant responsiveness, and deep customizability:
+- **Smart Priority Ordering:** Displays currently open `Herdr` pane paths first, followed by frequently used projects tracked by `zoxide`, Git repositories, and pinned directories.
+- **Direct Cursor Insertion:** Pastes the path at your cursor position via `herdr pane send-text` while saving it to the clipboard. You can also enable Direct Jump in settings to automatically `cd` into directories or open files with `open` / `xdg-open`.
+- **Flexible Standalone Config:** Easily tune search roots, scan depth, excluded directories, and preview layout in `project-picker.conf`.
 
 ### Core Features
-- **Telescope-Style Popup UI:** Reverse `fzf` layout with a side preview pane displaying the current Git branch, last 5 commits, directory tree (`eza`), and `README.md` / `AGENTS.md` snippet.
-- **Dual Copy & Paste:** Copies the chosen path to the clipboard (`wl-copy`, `xclip`, `xsel`, or `pbcopy`) and inserts it into the active Herdr pane.
-- **Recent Project Prioritization:** Integrates with [zoxide](https://github.com/ajeetdsouza/zoxide) so your most active projects appear at the top.
-- **Non-Git Project Support:** Configure `DIRECT_PROJECT_DIRS` and `PINNED_PROJECTS` for folders that do not have `.git` initialized.
-- **Flexible Configuration:** Toggle preview, clipboard copy, pane paste, search depth, and excluded paths.
+- **Telescope-Style Search Window:** Reverse `fzf` layout paired with a side preview showing the current Git branch, last 5 commits, directory tree, and a `README.md` or `AGENTS.md` snippet.
+- **Copy & Paste Together:** Copies the selected path to your clipboard (`wl-copy`, `xclip`, `xsel`, or `pbcopy`) and inserts it directly into the active pane, such as an AI agent chat.
+- **Recent Projects First:** Automatically integrates with [zoxide](https://github.com/ajeetdsouza/zoxide) to surface your recently visited projects at the top.
+- **Non-Git Projects:** Configure `DIRECT_PROJECT_DIRS` and `PINNED_PROJECTS` so folders without `.git` still appear in the picker.
+- **Full Customization:** Complete control over search roots, scan depth, excluded paths, and toggling the preview window.
 
 ### Requirements
-- **Core:** `herdr`, `fzf`, `jq`, `git`
-- **Optional (recommended):** `fd`, `zoxide`, `eza`, `bat`, and a clipboard utility (`wl-copy` on Wayland, `xclip`/`xsel` on X11, or `pbcopy` on macOS).
+- **Core:** `herdr`, `fzf`, `jq`, and `git`.
+- **Optional (for a better experience):** `fd` for faster scanning, `zoxide` for recent project ranking, `eza` and `bat` for colored previews, and a clipboard tool (`wl-copy` on Wayland, `xclip`/`xsel` on X11, or `pbcopy` on macOS).
 
-### Installation & Integration
+### Installation & Quick Setup
 1. Clone the repository and run the installer:
 ```bash
 git clone https://github.com/BaselCS/herdr-project-picker.git
 cd herdr-project-picker
 ./install.sh
 ```
-*(Pass `--link` to symlink instead of copying if you want to edit the script directly from the repo.)*
+*(Pass `--link` to create a `symlink` instead of copying the file if you are developing on it.)*
 
-2. `install.sh` automatically:
-   - Installs the executable to `~/.local/bin/herdr-project-picker`
-   - Creates `~/.config/herdr/project-picker.conf`
-   - Adds the `prefix+space` popup binding to `~/.config/herdr/config.toml` and reloads Herdr:
+2. `install.sh` automatically handles:
+- Installing the command to `~/.local/bin/herdr-project-picker`.
+- Creating the configuration file `~/.config/herdr/project-picker.conf`.
+- Adding the following shortcut to `~/.config/herdr/config.toml` and reloading `herdr`:
+
 ```toml
 [[keys.command]]
 key = "prefix+space"
@@ -155,22 +170,23 @@ height = "80%"
 ```
 
 ### Configuration (`~/.config/herdr/project-picker.conf`)
-Edit `~/.config/herdr/project-picker.conf` to set your project search roots and preferences:
+Edit `~/.config/herdr/project-picker.conf` to configure your project locations:
+
 ```bash
-# Root directories to search for Git repositories and zoxide history
+# Root directories to search for Git repositories and zoxide results
 SEARCH_DIRS=(
   "$HOME/Work"
   "$HOME/Projects"
   "$HOME/.config"
 )
 
-# Parent directories whose immediate subdirectories are treated as projects
+# Parent directories whose immediate subdirectories are treated as projects even without .git
 DIRECT_PROJECT_DIRS=(
   "$HOME/Work/web"
   "$HOME/Work/python"
 )
 
-# Specific directories always included in the list
+# Pinned paths always shown in the list
 PINNED_PROJECTS=(
   "$HOME/.config/herdr"
   "$HOME/.config/nvim"
@@ -181,16 +197,17 @@ USE_ZOXIDE=true
 SHOW_PREVIEW=true
 COPY_TO_CLIPBOARD=true
 PASTE_TO_PANE=true
+DIRECT_JUMP=false
 ```
 
 ### Usage
-- Press `prefix + space` inside `Herdr` to open the project picker popup.
-- Type to fuzzy-search by project name or path.
-- Press `Tab` to toggle between **Projects / Directories (`Projects`)** and **Files (`Files`)** mode.
-- Press `Ctrl+S` to open the **Interactive Settings UI** (add/remove search roots, adjust scan depth, toggle preview or clipboard).
+- Press `prefix + space` inside `Herdr` to open the search popup.
+- Type part of a project name or path to fuzzy-search.
+- Press `Tab` to switch instantly between **Projects / Directories (`Projects`)** and **Files (`Files`)** mode.
+- Press `Ctrl+S` to open the **Quick Settings UI** to add or remove search roots, change scan depth, and toggle preview, clipboard, or direct jump.
 - Navigate with arrow keys or `Ctrl+J` / `Ctrl+K`, and scroll the preview with `Ctrl+D` / `Ctrl+U`.
-- Press `Enter` to copy the path and paste it at your cursor in the active pane, or `Esc` to cancel.
-- Run `herdr-project-picker --settings` to open settings directly, or `--print-only` to print the selected path to stdout.
+- Press `Enter` to copy the path to your clipboard and paste it directly at your cursor, or `Esc` to cancel.
+- You can also run it from the terminal with `--settings` to open settings, or `--print-only` to just print the selected path.
 
 ### Contributing
 Contributions and suggestions are always welcome. Feel free to open an [Issue](https://github.com/BaselCS/herdr-project-picker/issues) or submit a [Pull Request](https://github.com/BaselCS/herdr-project-picker/pulls).

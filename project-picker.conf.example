@@ -40,6 +40,7 @@ PREVIEW_POSITION="right:55%:wrap:border-rounded"
 # Output actions (true/false)
 COPY_TO_CLIPBOARD=true
 PASTE_TO_PANE=true
+DIRECT_JUMP=false
 
 # Prompt label shown in fzf
 FZF_PROMPT="  Projects > "

@@ -17,6 +17,7 @@ SHOW_PREVIEW=true
 PREVIEW_POSITION="right:55%:wrap:border-rounded"
 COPY_TO_CLIPBOARD=true
 PASTE_TO_PANE=true
+DIRECT_JUMP=false
 FZF_PROMPT="  Projects > "
 
 PRINT_ONLY=false
@@ -121,6 +122,7 @@ save_config() {
     printf 'PREVIEW_POSITION=%q\n' "$PREVIEW_POSITION"
     printf 'COPY_TO_CLIPBOARD=%q\n' "$COPY_TO_CLIPBOARD"
     printf 'PASTE_TO_PANE=%q\n' "$PASTE_TO_PANE"
+    printf 'DIRECT_JUMP=%q\n' "$DIRECT_JUMP"
     printf 'FZF_PROMPT=%q\n' "$FZF_PROMPT"
   } > "$CONFIG_FILE"
 }
@@ -258,6 +260,7 @@ run_settings() {
         printf 'preview\t[*] Show preview window: %s\n' "$SHOW_PREVIEW"
         printf 'clipboard\t[*] Copy to clipboard: %s\n' "$COPY_TO_CLIPBOARD"
         printf 'paste\t[*] Paste to active pane: %s\n' "$PASTE_TO_PANE"
+        printf 'jump\t[*] Direct jump (cd into project): %s\n' "$DIRECT_JUMP"
         printf 'edit\t[~] Edit config file (%s)\n' "$CONFIG_FILE"
         printf 'back\t[<] Save & back\n'
       } | fzf --layout=reverse --border=rounded --height=100% \
@@ -326,6 +329,10 @@ run_settings() {
         [[ "$PASTE_TO_PANE" == "true" ]] && PASTE_TO_PANE=false || PASTE_TO_PANE=true
         save_config
         ;;
+      jump)
+        [[ "$DIRECT_JUMP" == "true" ]] && DIRECT_JUMP=false || DIRECT_JUMP=true
+        save_config
+        ;;
       edit)
         save_config
         "${EDITOR:-nvim}" "$CONFIG_FILE"
@@ -385,8 +392,12 @@ if [[ "$PASTE_TO_PANE" == "true" ]] && command -v herdr >/dev/null 2>&1 && comma
   TARGET_PANE="$(herdr pane current 2>/dev/null | jq -r '.result.pane.pane_id // empty' || true)"
 fi
 
+PRINT_FLAG=""
+if [[ "$PRINT_ONLY" == "true" ]]; then
+  PRINT_FLAG=" --print-only"
+fi
 TAB_BIND="tab:transform:if [[ \"\$FZF_PROMPT\" == *Projects* ]]; then echo \"reload('$SELF' --config '$CONFIG_FILE' --list-files)+change-prompt(  Files > )\"; else echo \"reload('$SELF' --config '$CONFIG_FILE' --list-projects)+change-prompt($FZF_PROMPT)\"; fi"
-SETTINGS_BIND="ctrl-s:become('$SELF' --config '$CONFIG_FILE' --settings --return$( [[ "$PRINT_ONLY" == "true" ]] && echo ' --print-only' ))"
+SETTINGS_BIND="ctrl-s:become('$SELF' --config '$CONFIG_FILE' --settings --return${PRINT_FLAG})"
 
 FZF_ARGS=(
   --layout=reverse
@@ -418,6 +429,18 @@ if [[ "$COPY_TO_CLIPBOARD" == "true" ]]; then
   copy_clipboard "$SELECTED"
 fi
 
-if [[ "$PASTE_TO_PANE" == "true" ]] && [[ -n "$TARGET_PANE" ]]; then
-  herdr pane send-text "$TARGET_PANE" "$SELECTED" 2>/dev/null || true
+if [[ -n "$TARGET_PANE" ]]; then
+  if [[ "$DIRECT_JUMP" == "true" ]]; then
+    if [[ -f "$SELECTED" ]]; then
+      JUMP_DIR="$(dirname "$SELECTED")"
+      FILE_NAME="$(basename "$SELECTED")"
+      OPEN_CMD="xdg-open"
+      command -v open >/dev/null 2>&1 && OPEN_CMD="open"
+      herdr pane run "$TARGET_PANE" "cd $(printf '%q' "$JUMP_DIR") && $OPEN_CMD $(printf '%q' "$FILE_NAME")" 2>/dev/null || true
+    else
+      herdr pane run "$TARGET_PANE" "cd $(printf '%q' "$SELECTED")" 2>/dev/null || true
+    fi
+  elif [[ "$PASTE_TO_PANE" == "true" ]]; then
+    herdr pane send-text "$TARGET_PANE" "$SELECTED" 2>/dev/null || true
+  fi
 fi
