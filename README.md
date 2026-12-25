@@ -10,6 +10,10 @@
 **اختر مشروعك بضغطة زر — نافذة بحث ضبابية شبيهة بـ Telescope للبحث عن مشاريعك، نسخ مسارها، ولصقه مباشرة في موضع المؤشر داخل Herdr**  
 *Pick your project in a keystroke — a Telescope-inspired fuzzy project finder that copies the path and inserts it directly at your cursor inside Herdr.*
 
+<br/>
+
+<a href="assets/screenshot.jpg"><img src="assets/screenshot.jpg" width="820" alt="Herdr Project Picker Popup"/></a>
+
 </div>
 
 ---
@@ -91,9 +95,11 @@ PASTE_TO_PANE=true
 ### طريقة الاستخدام
 * اضغط `prefix + space` داخل `Herdr` لفتح نافذة البحث.
 * اكتب جزءاً من اسم المشروع أو مساره للبحث الضبابي.
+* اضغط `Tab` للتبديل الفوري بين البحث في **المشاريع والمجلدات (`Projects`)** والبحث في **الملفات (`Files`)**.
+* اضغط `Ctrl+S` لفتح **واجهة الإعدادات البسيطة** (لإضافة/حذف مجلدات بداية البحث، تغيير العمق، وتفعيل/تعطيل المعاينة أو الحافظة).
 * تنقّل بالأسهم أو `Ctrl+J` / `Ctrl+K`، ومرّر المعاينة بـ `Ctrl+D` / `Ctrl+U`.
 * اضغط `Enter` لنسخ المسار إلى الحافظة ولصقه مباشرة في موضع المؤشر، أو `Esc` للإلغاء.
-* يمكنك أيضاً تشغيله من الطرفية مع `--print-only` لطباعة المسار المختار فقط.
+* يمكنك أيضاً تشغيله من الطرفية مع `--settings` لفتح الإعدادات أو `--print-only` لطباعة المسار المختار فقط.
 
 ### المساهمة
 المساهمات والاقتراحات مرحب بها دائماً. يمكنك فتح [Issue](https://github.com/BaselCS/herdr-project-picker/issues) أو إرسال [Pull Request](https://github.com/BaselCS/herdr-project-picker/pulls).
@@ -180,9 +186,11 @@ PASTE_TO_PANE=true
 ### Usage
 - Press `prefix + space` inside `Herdr` to open the project picker popup.
 - Type to fuzzy-search by project name or path.
+- Press `Tab` to toggle between **Projects / Directories (`Projects`)** and **Files (`Files`)** mode.
+- Press `Ctrl+S` to open the **Interactive Settings UI** (add/remove search roots, adjust scan depth, toggle preview or clipboard).
 - Navigate with arrow keys or `Ctrl+J` / `Ctrl+K`, and scroll the preview with `Ctrl+D` / `Ctrl+U`.
 - Press `Enter` to copy the path and paste it at your cursor in the active pane, or `Esc` to cancel.
-- Run `herdr-project-picker --print-only` in a terminal to only print the selected path to stdout.
+- Run `herdr-project-picker --settings` to open settings directly, or `--print-only` to print the selected path to stdout.
 
 ### Contributing
 Contributions and suggestions are always welcome. Feel free to open an [Issue](https://github.com/BaselCS/herdr-project-picker/issues) or submit a [Pull Request](https://github.com/BaselCS/herdr-project-picker/pulls).
